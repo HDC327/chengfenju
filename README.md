@@ -1,0 +1,75 @@
+# 成分局 · CS2 战绩查询与赛前分析桌面工具
+
+[![Latest Release](https://img.shields.io/github/v/release/HDC327/chengfenju?label=最新版本&color=bd5b3c)](https://github.com/HDC327/chengfenju/releases/latest)
+[![Platform](https://img.shields.io/badge/系统支持-Windows%2010%2F11%20x64-3f6d96)](https://github.com/HDC327/chengfenju/releases/latest)
+[![Portable](https://img.shields.io/badge/形态-绿色免安装%20ZIP-2f7355)](https://github.com/HDC327/chengfenju/releases/latest/download/ChengFenJu-win-x64.zip)
+
+纯本地运行的 CS2 桌面工具（Windows x64），聚合 **5E、完美世界、Steam** 公开战绩与账号资料，提供玩家查询、赛后战报、赛前 10 人名单预测与开黑 5v5 分队。绿色免安装，解压即用。
+
+> 本仓库为「成分局」官方下载与发布仓库，仅提供 Windows 发行包与使用说明。
+
+---
+
+## 一键下载与安装（支持 AI 助手 / 命令行）
+
+- **GitHub 最新版固定直链**（长期有效，始终指向最新版）：  
+  https://github.com/HDC327/chengfenju/releases/latest/download/ChengFenJu-win-x64.zip
+- **国内备用下载（百度网盘）**：待补充（上传 `ChengFenJu-win-x64.zip` 后填入网盘链接与提取码）
+- **版本发布页**：https://github.com/HDC327/chengfenju/releases/latest
+
+### Windows 一行命令自动下载并创建桌面快捷方式
+
+打开 Windows PowerShell，粘贴下方命令回车即可自动下载、解除系统下载拦截标记、解压到本机并在桌面创建「成分局」快捷方式：
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;$u='https://github.com/HDC327/chengfenju/releases/latest/download/ChengFenJu-win-x64.zip';$z="$env:TEMP\ChengFenJu-win-x64.zip";$d="$env:LOCALAPPDATA\ChengFenJu";iwr $u -OutFile $z -UseBasicParsing;Unblock-File $z -ErrorAction SilentlyContinue;Expand-Archive $z $d -Force;$s=(New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\成分局.lnk");$s.TargetPath="$d\成分局\成分局.exe";$s.WorkingDirectory="$d\成分局";$s.Save();Write-Host "安装完成，双击桌面「成分局」即可打开。" -ForegroundColor Green
+```
+
+### 手动下载使用
+
+1. 点击上方直链下载 `ChengFenJu-win-x64.zip`（38.38 MiB）。
+2. **先右键「全部解压缩」**到任意文件夹（不要在压缩包预览窗口里直接双击运行，也不要单独把 exe 拖走）。
+3. 进入解压后的 `成分局` 文件夹，双击 `成分局.exe` 即可使用。
+
+> 本程序未做代码签名，首次运行如遇 Windows SmartScreen 提醒，确认 SHA-256 校验一致后点击「更多信息 → 仍要运行」即可。
+
+---
+
+## 主要功能
+
+- **战绩查询与查户口**：输入昵称或 Steam64，分别查看完美与 5E 战绩及 Steam 公开账号资料；首页提供职业选手示例可直接浏览。
+- **赛后战报查看**：输入完美或 5E 比赛编号，或从历史战绩点开，查看双方 10 人数据与个人近期表现。
+- **赛前名单与胜负预测**：在设置里确认 CS2 目录，按引导在游戏控制台绑定热键，进服后按 `F8` 抓取本局 10 人名单，确认队友后查看实力对比与胜负预测；支持同一 Wi-Fi 下手机扫码同步查看。
+- **开黑对比与 5v5 分队**：支持 2–10 人战绩对比，满 10 人自动平衡分队，支持一键截长图保存整页 PNG。
+
+---
+
+## 本地运行与隐私说明
+
+- **绿色便携**：不写注册表，设置与缓存全部保存在程序同目录的 `data/` 文件夹；不需要时退出程序、删掉整个文件夹即可彻底清理。
+- **纯本地运行**：所有查询、缓存与配置均在本机完成，不向第三方服务器上传账号凭据或对局记录。
+- **数据来源与凭据**：默认即可免登录查看公开基础数据；完美完整赛季与近期对局需在界面由用户确认后读取本机已登录的完美客户端会话，凭据仅通过 Windows DPAPI 加密存放在本机数据目录，随时可在设置中清除。
+
+---
+
+## 完整性校验（v1.0.0）
+
+下载后可在 PowerShell 中核对 SHA-256：
+
+```powershell
+Get-FileHash .\ChengFenJu-win-x64.zip -Algorithm SHA256
+```
+
+- **文件名**：`ChengFenJu-win-x64.zip`
+- **体积**：38.38 MiB（40,246,216 字节）
+- **SHA-256**：`8233FF8DDF358784E23D595EA055D159B5140A9B8B5F24FAE23D3F988ADCD47F`
+
+---
+
+## 版本记录
+
+### v1.0.0（2026-12-18）
+
+- 正式发布 Windows x64 绿色免安装版（`ChengFenJu-win-x64.zip`），解压即用、数据随目录存放。
+- 支持 5E、完美世界、Steam 玩家战绩查询、赛后战报查看与一键截长图分享。
+- 支持赛前 10 人名单抓取、胜负预测、局域网手机同步查看，以及 2–10 人开黑对比与 5v5 平衡分队。
