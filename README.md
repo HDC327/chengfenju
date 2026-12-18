@@ -14,7 +14,8 @@
 
 - **GitHub 最新版固定直链**（长期有效，始终指向最新版）：  
   https://github.com/HDC327/chengfenju/releases/latest/download/ChengFenJu-win-x64.zip
-- **国内备用下载（百度网盘）**：待补充（上传 `ChengFenJu-win-x64.zip` 后填入网盘链接与提取码）
+- **国内备用下载（百度网盘，永久有效）**：  
+  https://pan.baidu.com/s/1iqwop0TfJamcgGnGqNmmJA?pwd=1q94 （提取码：`1q94`）
 - **版本发布页**：https://github.com/HDC327/chengfenju/releases/latest
 
 ### Windows 一行命令自动下载并创建桌面快捷方式
