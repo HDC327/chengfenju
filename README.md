@@ -1,6 +1,6 @@
 # 成分局 · CS2 战绩查询与赛前分析桌面工具
 
-[![Latest Release](https://img.shields.io/github/v/release/HDC327/chengfenju?label=最新版本&color=bd5b3c)](https://github.com/HDC327/chengfenju/releases/latest)
+[![Latest Release](https://img.shields.io/badge/绿色版-v1.3.0-bd5b3c)](https://github.com/HDC327/chengfenju/releases/latest)
 [![Platform](https://img.shields.io/badge/系统支持-Windows%2010%2F11%20x64-3f6d96)](https://github.com/HDC327/chengfenju/releases/latest)
 [![Portable](https://img.shields.io/badge/形态-绿色免安装%20ZIP-2f7355)](https://github.com/HDC327/chengfenju/releases/latest/download/ChengFenJu-win-x64.zip)
 
@@ -28,7 +28,7 @@
 
 ### 手动下载使用
 
-1. 点击上方直链下载 `ChengFenJu-win-x64.zip`（38.38 MiB）。
+1. 点击上方直链下载 `ChengFenJu-win-x64.zip`（绿色版 v1.3.0，38.33 MiB）。
 2. **先右键「全部解压缩」**到任意文件夹（不要在压缩包预览窗口里直接双击运行，也不要单独把 exe 拖走）。
 3. 进入解压后的 `成分局` 文件夹，双击 `成分局.exe` 即可使用。
 
@@ -53,7 +53,7 @@
 
 ---
 
-## 完整性校验（v1.0.0）
+## 完整性校验（绿色版 v1.3.0）
 
 下载后可在 PowerShell 中核对 SHA-256：
 
@@ -62,12 +62,16 @@ Get-FileHash .\ChengFenJu-win-x64.zip -Algorithm SHA256
 ```
 
 - **文件名**：`ChengFenJu-win-x64.zip`
-- **体积**：38.38 MiB（40,246,216 字节）
-- **SHA-256**：`8233FF8DDF358784E23D595EA055D159B5140A9B8B5F24FAE23D3F988ADCD47F`
+- **体积**：38.33 MiB（40,193,392 字节）
+- **SHA-256**：`B6732C5F78936C551706F245B67B68AE7D748D6B3B0010F37ED45BE25F1490D0`
 
 ---
 
 ## 版本记录
+
+### v1.3.0（2026-12-19，沿用 v1.0.0 下载链接）
+
+- 修正了界面文案，补充了官匹提醒。成分局目前只支持完美和 5E 的战绩查询，查不到官匹数据。打官匹时请关闭自动控制台输入，别绑定或使用成分局快捷键。绿色版不含局中实时监测，本体的实时监测仅在完美实测过。
 
 ### v1.0.0（2026-12-18）
 
